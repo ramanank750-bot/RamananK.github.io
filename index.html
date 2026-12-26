@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google SEO -->
+    <title>Ramanan K | Cybersecurity Enthusiast</title>
+    <meta name="description" content="Official personal portfolio of Ramanan K, a Computer Science and Engineering student interested in cybersecurity, programming and technology.">
+    <meta name="keywords" content="Ramanan K, Ramanan K portfolio, Cybersecurity, Computer Science, Python, Java">
+    <meta name="author" content="Ramanan K">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b1020">
+
+    <meta property="og:title" content="Ramanan K | Personal Portfolio">
+    <meta property="og:description" content="Explore my skills, projects, education and achievements.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --card: #151d32;
+            --text: #f5f7ff;
+            --muted: #a5b0c5;
+            --accent: #60a5fa;
+            --border: #26324a;
+            --nav: rgba(11,16,32,0.92);
+        }
+
+        body.light {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #5c667a;
+            --accent: #2563eb;
+            --border: #dce3ee;
+            --nav: rgba(245,247,251,0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        #themeBtn, .menu-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 13px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .hero {
+            min-height: 580px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--accent);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 68px);
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+            margin: 5px 8px 5px 0;
+            transition: transform .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        .about-box, .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 26px;
+        }
+
+        .about-box p {
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            transition: transform .25s, border-color .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 9px;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .contact-box {
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 40px 20px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 12px 0 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            .menu-btn {
+                display: inline-block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--card);
+                padding: 20px;
+                flex-direction: column;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                min-height: 520px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">RK.</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div>
+                <button id="themeBtn" aria-label="Toggle color theme">☀️</button>
+                <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="tag">Welcome to my digital space</span>
+
+                <h1>Hi, I'm <span class="highlight">Ramanan K.</span></h1>
+
+                <h2>Cybersecurity Enthusiast</h2>
+
+                <p>
+                    I'm a Computer Science and Engineering student passionate
+                    about cybersecurity, programming and emerging technologies.
+                    I enjoy learning, building projects and turning ideas into reality.
+                </p>
+
+                <a href="#projects" class="btn">Explore My Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">A little introduction about myself.</p>
+
+            <div class="about-box">
+                <p>
+                    I am Ramanan K, pursuing B.E. Computer Science and Engineering
+                    at Sri Sai Ram Engineering College.
+                    I have a strong interest in cybersecurity, computer systems,
+                    programming and technology.
+                </p>
+                <br>
+                <p>
+                    I continuously explore new technologies, participate in
+                    learning opportunities and work on practical projects.
+                    My goal is to develop my technical knowledge and contribute
+                    to meaningful technology solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">Technologies and areas I am learning.</p>
+
+            <div class="skill-list">
+                <span class="skill">Python</span>
+                <span class="skill">Java</span>
+                <span class="skill">C Programming</span>
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">Cybersecurity</span>
+                <span class="skill">Linux</span>
+                <span class="skill">DBMS</span>
+                <span class="skill">Drone Technology</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">Some of my technical interests and projects.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Hardware Trojan & Tamper Detection</h3>
+                    <p>
+                        An innovative hardware security project focused on
+                        identifying hardware Trojans and unauthorized tampering
+                        in critical infrastructure systems.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Educational Drone Project</h3>
+                    <p>
+                        Exploring drone technology, flight controllers,
+                        embedded systems and microcontrollers through
+                        hands-on learning.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Personal Portfolio Website</h3>
+                    <p>
+                        A responsive personal website developed using
+                        HTML, CSS and JavaScript to showcase my professional
+                        identity and technical journey.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Cybersecurity Learning Lab</h3>
+                    <p>
+                        Developing practical knowledge of Linux,
+                        networking and cybersecurity fundamentals
+                        through educational exercises.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Achievements</h2>
+            <p class="section-subtitle">My academic journey.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>B.E. Computer Science and Engineering</h3>
+                    <p>Sri Sai Ram Engineering College</p>
+                    <p>Anna University</p>
+                </div>
+
+                <div class="card">
+                    <h3>NPTEL Elite Certification</h3>
+                    <p>Completed an NPTEL course with an Elite score of 84.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Typewriting Certification</h3>
+                    <p>English Junior – First Class with Distinction.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Drone Technology Internship</h3>
+                    <p>
+                        Learning experience through TVET,
+                        UBI – AICTE internship training.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+
+            <div class="contact-box">
+                <h3>Have an opportunity or an interesting idea?</h3>
+                <p>Feel free to connect with me professionally.</p>
+
+                <!-- Replace these placeholder links with your real profiles -->
+                <a href="mailto:YOUR_EMAIL@gmail.com" class="btn">
+                    Email Me
+                </a>
+
+                <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/YOUR-GITHUB"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© <span id="year"></span> Ramanan K. All Rights Reserved.</p>
+    <p>Designed and developed with HTML, CSS & JavaScript.</p>
+</footer>
+
+<script>
+    // Dark and Light Theme
+    const themeBtn = document.getElementById("themeBtn");
+
+    function setTheme(theme) {
+        document.body.classList.toggle("light", theme === "light");
+        themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
+        localStorage.setItem("portfolio-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    setTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+        const nextTheme = document.body.classList.contains("light")
+            ? "dark"
+            : "light";
+        setTheme(nextTheme);
+    });
+
+    // Mobile Navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+        });
+    });
+
+    // Automatic Copyright Year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
